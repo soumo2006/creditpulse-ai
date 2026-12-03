@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import {
   Activity, ArrowLeft, ArrowRight, BadgeCheck, Banknote, BookOpen, BrainCircuit,
-  Building2, ChevronRight, CreditCard, FileText, Home, Lightbulb, LoaderCircle,
+  Building2, ChevronRight, CreditCard, Download, FileText, Home, Lightbulb, LoaderCircle,
   RotateCcw, ShieldAlert, ShieldCheck, Sparkles, TrendingDown, TrendingUp, Wallet,
 } from "lucide-react";
 import {
@@ -9,6 +9,7 @@ import {
   ReferenceLine, Tooltip, XAxis, YAxis,
 } from "recharts";
 import ReactMarkdown from "react-markdown";
+import { downloadAssessmentReport } from "./utils/report";
 
 const initialForm = {
   person_age: 29,
@@ -86,6 +87,7 @@ function App() {
   const [showLanding, setShowLanding] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [reportError, setReportError] = useState("");
 
   const update = (key, value) => setForm((current) => ({ ...current, [key]: value }));
   const reset = () => {
@@ -109,7 +111,7 @@ function App() {
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.detail || "Unable to analyze this application.");
-      setResult(payload);
+      setResult({ ...payload, applicant: { ...applicant } });
       setTab("risk");
     } catch (requestError) {
       setError(requestError.message || "Could not connect to CreditPulse AI. Check that the API is running.");
@@ -122,6 +124,14 @@ function App() {
   const startAssessment = () => {
     setShowLanding(false);
     setTab("assess");
+  };
+  const downloadReport = async () => {
+    try {
+      await downloadAssessmentReport(result.applicant, result);
+      setReportError("");
+    } catch (downloadError) {
+      setReportError(downloadError.message || "The report could not be generated. Please try again.");
+    }
   };
   const runDemo = () => {
     const demoApplicant = presets[0].values;
@@ -157,7 +167,7 @@ function App() {
         {showLanding ? <Landing onStart={startAssessment} onDemo={runDemo} loading={loading} error={error} /> : <>
           {tab === "assess" && <Assess form={form} update={update} analyze={analyze} loading={loading} error={error} setForm={setForm} />}
           {tab === "risk" && <Risk result={result} setTab={setTab} />}
-          {tab === "advisor" && <Advisor result={result} setTab={setTab} />}
+          {tab === "advisor" && <Advisor result={result} setTab={setTab} onDownload={downloadReport} downloadError={reportError} />}
         </>}
       </div>
 
@@ -438,7 +448,7 @@ function Risk({ result, setTab }) {
   );
 }
 
-function Advisor({ result, setTab }) {
+function Advisor({ result, setTab, onDownload, downloadError }) {
   const advice = result?.ai_advice_markdown || "";
   const parsed = useMemo(() => {
     const parts = advice.split(/^## /m).filter(Boolean);
@@ -471,6 +481,10 @@ function Advisor({ result, setTab }) {
       </div> : <div className="rounded-2xl border border-line bg-panel p-4 text-sm text-slate-300">No advisory content was returned. Please run the assessment again.</div>}
       <button onClick={() => setTab("assess")} className="primary-3d mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-mint py-4 text-sm font-bold text-ink shadow-glow">Re-assess Applicant <ArrowRight size={17} /></button>
       <p className="pb-3 pt-3 text-center text-[10px] text-slate-600">AI-generated guidance · Review before making lending decisions</p>
+      {downloadError && <p role="alert" className="mb-3 rounded-xl border border-rose-400/20 bg-rose-400/[.08] px-3 py-2.5 text-xs leading-relaxed text-rose-300">{downloadError}</p>}
+      <button onClick={onDownload} className="download-report flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-mint/20 bg-white/[.035] py-3.5 text-sm font-semibold text-slate-100 transition hover:border-mint/40 hover:bg-mint/[.06]">
+        <Download size={17} className="text-mint" />Download full PDF report
+      </button>
     </div>
   );
 }
