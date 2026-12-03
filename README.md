@@ -25,6 +25,7 @@ CreditPulse AI is a mobile-first credit-risk and loan-underwriting experience. I
 - **Instant risk scoring** from applicant and loan details using the bundled, trained LightGBM model.
 - **Understandable explanations** with ranked SHAP factors, their feature values, and whether each factor increases or decreases the model's risk score.
 - **Personalized advisory insights** generated from the applicant profile, predicted probability, and top SHAP drivers.
+- **A polished downloadable PDF report** containing the submitted profile, model assessment, SHAP factors, and complete advisor guidance.
 - **A clear decision-support rubric** calibrated to the model's `0.35` threshold.
 - **Deployment-ready configuration** for a Render API and Vercel frontend.
 
