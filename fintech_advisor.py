@@ -52,36 +52,14 @@ Respond strictly in Markdown using these exact headings:
 ## ⚠️ Risk Precautions & Red Flags
 ## 💡 Advisor's Quick Recommendation
 
-### v) One-Shot Example
-Example Input: Age: 24, Income: $36,000/yr, Home: RENT, Emp Length: 1.5 yrs, Intent: DEBTCONSOLIDATION, Grade: D, Loan: $12,000 (33.3% of income), Interest: 16.5%, Past Default: Y, Credit History: 2 yrs, Default Risk: 78.5% (High), Top SHAP Drivers: loan_percent_income (+0.85), loan_grade (+0.62), person_income (+0.41).
-Example Output:
-## 📊 Credit Risk & SHAP Analysis
-- Your **78.5% (High)** default risk is primarily driven by a heavy loan-to-income burden (33.3%) and a high-risk loan grade (D).
-- Limited credit history (2 years) combined with a past default record further pushes the risk score well above the 35% threshold.
-## 💰 Loan & Debt-to-Income Optimization
-- Reduce the requested loan principal from $12,000 to around **$7,500–$9,000** to bring your loan-to-income ratio under the safer 25% mark.
-- Opting for a slightly longer repayment tenure can lower monthly EMI pressure and improve repayment stability.
-## 📈 Credit Profile & Eligibility Improvement
-- Maintain 100% on-time repayments on existing obligations for the next 6–12 months to offset your past default flag.
-- Keep credit utilization below 30% and avoid applying for multiple unsecured loans simultaneously.
-## 🏦 Underwriter Lending Conditions
-- Unsecured approval is not recommended at the current amount and grade; require a creditworthy co-applicant or collateral security.
-- Re-evaluate application after 6 months of clean payment history or upon reducing requested principal by 30%.
-## ⚠️ Risk Precautions & Red Flags
-- Avoid taking high-interest short-term loans (above 16% APR) to pay off existing debt, as this can trigger a debt trap.
-- Ensure emergency savings cover at least 3 months of EMIs before taking on new debt.
-## 💡 Advisor's Quick Recommendation
-- Lower your requested loan amount to $8,500 or less before reapplying.
-- Add a salaried co-applicant with a strong credit history to secure a better loan grade and lower interest rate.
-- Automate all current bill payments to build an uninterrupted 6-month clean repayment streak.
+### v) Detail and usefulness
+- Write a thorough, personalized report with 4 substantive bullet points under EACH of the six required headings.
+- Each bullet should use 2–3 complete sentences to explain how the applicant's actual inputs or SHAP drivers support the point and give a practical next step.
+- Do not merge sections, skip a section, or reduce the report to a short summary. Avoid repeating the same recommendation across sections.
+- Stay strictly within the supplied facts. Do not invent loan tenure, EMI, expenses, assets, liabilities, credit utilization, lender policies, or outcomes; label any suggested target as an estimate and explain its basis.
+- Keep recommendations responsible and realistic. If a detail cannot be calculated from the supplied data, say what additional information would be needed rather than guessing.
 
-### vi) Detail and usefulness
-- Write a thorough, personalized report with about 3–5 substantive bullets in each section when the supplied information supports them.
-- Explain how the applicant's actual inputs and SHAP drivers relate to each recommendation, then give a practical next step.
-- Use a few clear sentences per bullet where useful. Avoid generic filler, repeated advice, and unsupported assumptions; do not invent loan tenure, EMI, expenses, assets, liabilities, or lender policies that were not provided.
-- Treat the one-shot example as a format example, not a limit on the depth of the response.
-
-### vii) Fallback
+### vi) Fallback
 If the input values are invalid, missing, or out of range (e.g., negative income, negative loan amount, age under 18, or probability outside 0–1), do not generate advice—simply print: "Invalid or unrelated input data. Please provide valid loan applicant financial metrics."
 
 ---
